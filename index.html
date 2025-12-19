@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.2 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 7.2: The Lyrics Lab</div>
+            <div class="lesson-info">Chapter 7: AI in Media | Lab Day | AI-Generated Content Detection</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> Students practice detecting AI-generated content through comparative analysis of song lyrics. By examining seven pairs of human-written and AI-generated lyrics, students develop detection techniques centered on the question "What is this song actually about?" and discover that AI produces pattern-matched "hollow vocabulary" while human lyrics anchor to specific situations and narratives. The lesson includes discussion of how different musical genres place different weight on lyrics, affecting AI capability.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, technology applications, and critical thinking standards through comparative analysis of AI-generated and human-created content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.5</div>
+                        <div class="standard-description">Analyze the effects of metrics, rhyme schemes, and other literary devices on poetry.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how AI-generated lyrics use predictable rhyme schemes and literary devices (metaphor, imagery) differently than human lyrics, identifying "hollow vocabulary" as a detection technique.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.6</div>
+                        <div class="standard-description">Analyze how authors' use of language achieves specific purposes and impacts the meaning of the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how human songwriters use specific, concrete language to achieve meaning, while AI-generated lyrics use abstract vocabulary that gestures toward meaning without achieving it.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.24</div>
+                        <div class="standard-description">Listen actively, ask relevant questions to clarify information, and make pertinent comments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> During class discussion, students listen to others' detection strategies, ask clarifying questions about reasoning, and contribute observations about patterns in AI-generated lyrics.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.126.12.c.6</div>
+                        <div class="standard-description">Evaluate the credibility of sources for accuracy, bias, and reliability.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students evaluate the authenticity of content by examining structural and linguistic features, developing systematic approaches for distinguishing human-created from AI-generated material.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, speaking/listening, and media literacy standards through analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices differ between AI-generated lyrics (abstract, generic) and human lyrics (specific, concrete), and how these choices impact meaning and authenticity.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students work in small groups to analyze lyric pairs, then participate in class discussion sharing detection strategies, building on others' observations about patterns.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.4</div>
+                        <div class="standard-description">Evaluate how changes in technology and the economy affect individual citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students evaluate how AI content generation technology affects creative industries and individual expression, examining differential impacts across musical genres.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, communication, and critical thinking standards through AI content detection analysis.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.R.1.4</div>
+                        <div class="standard-description">Analyze how authors use multiple perspectives and characterization to create effects such as suspense, humor, and persuasion.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how human songwriters create authentic perspectives through specific characterization and narrative, while AI-generated lyrics lack genuine perspective despite using similar vocabulary.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence, while employing effective rhetorical devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> During class discussion, students present their detection reasoning logically, using specific evidence from lyric pairs to support claims about authenticity.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.V.1.3</div>
+                        <div class="standard-description">Apply knowledge of context clues, figurative language, word relationships, reference materials, and/or background knowledge to determine the connotative and denotative meaning of words and phrases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students apply knowledge of figurative language and word relationships to distinguish between AI's generic metaphors and human lyrics' earned, contextual figurative language.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, speaking/listening, and media literacy standards through analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12R4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in a text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning, tone, and mood.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices create different effects in AI-generated versus human lyrics, identifying "hollow vocabulary" (shadows, echoes, weight) as a detection pattern.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students collaborate in small groups during lyric analysis, then participate in whole-class discussion, building on classmates' detection strategies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require students to argue which detection techniques worked best, supporting claims with specific evidence from the lyric pairs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses reading, writing, and speaking/listening standards through critical analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>Reading, Writing, Speaking, Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.11-12.B</div>
+                        <div class="standard-description">Analyze how an author's choices concerning structure, word choice, and characterization contribute to the meaning of a text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how human songwriters' choices (specific details, concrete imagery, narrative structure) create meaning, while AI's choices (abstract vocabulary, generic metaphors) resist meaning-making.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.5.11-12.A</div>
+                        <div class="standard-description">Write with a sharp, distinct focus.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal reflections require focused analysis of detection techniques and patterns, with distinct claims supported by specific evidence from the lab.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas while expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Small group work and class discussion require students to share detection strategies, respond to others' observations, and synthesize patterns collaboratively.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, social science inquiry, and media literacy standards through AI content analysis.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.RL.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices differ between AI-generated lyrics (hollow vocabulary) and human lyrics (specific, concrete details), examining impact on authenticity and meaning.</div>
+                    </div>
+                    
+                    <h3>Social Science Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.5.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims, noting evidentiary limitations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students draw evidence from seven lyric pairs to support claims about AI-generated content characteristics, noting cases where detection was more difficult.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.6.9-12</div>
+                        <div class="standard-description">Construct and evaluate explanations and arguments using multiple sources and perspectives.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students construct explanations for detection patterns (why AI struggles with meaning, what makes human lyrics distinctive) and evaluate them through class discussion.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts and social studies skills through critical analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how AI-generated lyrics use figurative language differently—piling metaphors without context versus human lyrics' earned, grounded figurative language.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students collaborate in small groups during lyric analysis and participate in whole-class discussion about detection strategies and patterns.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills and Methods</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.SM.9-12.5</div>
+                        <div class="standard-description">Develop a claim and cite evidence to support the claim.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require students to develop claims about detection effectiveness and cite specific evidence from lyric pairs to support their reasoning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts and critical thinking standards through analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12RL4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices differ between AI-generated and human lyrics, identifying patterns like "hollow vocabulary" that signal AI generation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students work collaboratively in small groups, then engage in class discussion sharing detection strategies and building on others' observations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal responses require students to argue which detection techniques proved most effective, supporting claims with evidence from specific lyric pairs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts and critical thinking standards through comparative analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in a text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze the connotative and figurative dimensions of lyrics, distinguishing between AI's generic metaphors and human songwriters' contextually meaningful language.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students engage in small group analysis and whole-class discussion, collaboratively developing detection strategies and sharing observations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require argumentative writing about detection techniques, supported by evidence from the lyric analysis activity.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, social studies practices, and media literacy standards through AI content analysis.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how AI-generated and human lyrics use figurative language differently, developing understanding of how word choice signals authenticity.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P2.3</div>
+                        <div class="standard-description">Know how to find and organize information from a variety of sources; analyze, interpret, and evaluate the information for soundness.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze information from seven lyric pairs, interpreting patterns and evaluating which characteristics reliably indicate AI-generated versus human-created content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P3.3</div>
+                        <div class="standard-description">Construct an argument supported by evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal responses require students to construct arguments about detection effectiveness, supported by evidence from specific lyric pairs analyzed during the lab.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English and critical thinking standards through comparative analysis of AI-generated and human-created content.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.4</div>
+                        <div class="standard-description">The student will read, comprehend, and analyze relationships among American literature, history, and culture.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how human songwriting reflects cultural context and lived experience, while AI-generated lyrics lack authentic cultural grounding despite using similar vocabulary.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.5</div>
+                        <div class="standard-description">The student will read and analyze a variety of nonfiction texts including informational texts and literary nonfiction.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze lyrical texts as creative works, applying critical reading skills to distinguish authentic from synthetic content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">Make planned oral presentations independently and in small groups, with attention to audience and purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> During class discussion, students present their detection reasoning to classmates, adapting explanations to help others understand their analytical approach.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts and social studies skills through critical analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze figurative language use in AI-generated versus human lyrics, recognizing patterns that distinguish authentic meaning-making from pattern-matched vocabulary.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Analyze positions and evidence supporting an issue or event.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze evidence from lyric pairs, developing positions on what characteristics reliably indicate AI-generated content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS2.9-12</div>
+                        <div class="standard-description">Evaluate the precision of a position or argument.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Through class discussion, students evaluate the precision of detection techniques, examining which approaches work reliably and which have limitations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses English language arts, speaking/listening, and critical analysis standards through AI content detection.
+                    </div>
+                    
+                    <h3>English Language Arts - Reading Literature</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices impact meaning in AI-generated versus human lyrics, identifying "hollow vocabulary" patterns that signal AI generation.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students collaborate in small groups during lyric analysis, then participate in whole-class discussion sharing detection strategies and building on classmates' observations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Class discussion includes questions about detection reasoning: "What made this pair harder? Why does the summary test work? What exceptions did you find?"</div>
+                    </div>
+                    
+                    <h3>Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require students to argue which detection techniques proved effective, supporting claims with specific evidence from the lyric pairs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 addresses reading, speaking/listening, and writing standards through collaborative analysis of AI-generated content.
+                    </div>
+                    
+                    <h3>Reading Standards for Literature - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how word choices create different effects in AI-generated versus human lyrics, identifying patterns like "hollow vocabulary" (shadows, echoes, weight) as detection markers.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.5</div>
+                        <div class="standard-description">Analyze how an author's choices concerning how to structure specific parts of a text contribute to its overall structure and meaning and aesthetic impact.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students analyze how structural choices (narrative presence, specificity, earned metaphors) contribute to authentic meaning in human lyrics versus AI-generated content.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students collaborate in small groups during lyric analysis, then engage in whole-class discussion, building on classmates' detection strategies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Discussion questions probe reasoning: "Why was this pair harder? What makes the summary test effective? What patterns did you notice across pairs?"</div>
+                    </div>
+                    
+                    <h3>Writing Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require argumentative writing about detection techniques, supported by evidence from specific lyric pairs analyzed during the lab.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1.B</div>
+                        <div class="standard-description">Develop claims and counterclaims fairly, supplying evidence for each while pointing out strengths and limitations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students acknowledge when detection was difficult, noting limitations of techniques while identifying patterns that proved reliable across multiple pairs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 strongly aligns with ISTE standards related to digital literacy, critical evaluation of digital content, and understanding AI capabilities.
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.c</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students use the Alia AI interface to seek feedback on their detection strategies and understanding, then demonstrate learning through field journal reflections.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.d</div>
+                        <div class="standard-description">Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies and are able to transfer their knowledge to explore emerging technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students develop understanding of how AI generates content through pattern-matching, building foundational knowledge transferable to evaluating AI-generated content across domains.</div>
+                    </div>
+                    
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> The entire lesson centers on evaluating credibility—students systematically analyze lyrics to determine authenticity, developing concrete detection techniques.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.d</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students explore the real-world issue of AI content proliferation by developing and testing theories about what distinguishes human from AI-generated content.</div>
+                    </div>
+                    
+                    <h3>5. Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.5.d</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students develop understanding of how AI automates content generation through pattern-matching, recognizing both capabilities and limitations of algorithmic generation.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.b</div>
+                        <div class="standard-description">Students use collaborative technologies to work with others to examine issues and problems from multiple viewpoints.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students work in small groups to analyze lyric pairs, sharing perspectives and reasoning, then engage in whole-class discussion to compare detection strategies.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 aligns with CSTA standards addressing data analysis, pattern recognition, and the impacts of computing on creative industries.
+                    </div>
+                    
+                    <h3>Data and Analysis (DA)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-05</div>
+                        <div class="standard-description">Use data analysis tools and techniques to identify patterns in data representing complex systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students identify patterns in AI-generated lyrics (hollow vocabulary, abstract nouns, perfect rhymes) versus human lyrics (specificity, narrative, concrete details).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-06</div>
+                        <div class="standard-description">Select data collection tools and techniques to generate data sets that support a claim or communicate information.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students develop the "summary test" technique as a data collection method that supports claims about whether content is human or AI-generated.</div>
+                    </div>
+                    
+                    <h3>Algorithms and Programming (AP)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students learn how AI drives content generation systems, understanding that pattern-matching on training data enables AI to produce convincing-sounding but meaning-deficient lyrics.</div>
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students evaluate how AI content generation impacts creative practices and cultural production, examining differential impacts across musical genres.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students evaluate AI content generation, learning to identify both potential benefits (creative collaboration) and risks (deception, inauthenticity) requiring detection skills.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.2 aligns with C3 Framework standards for inquiry, evidence evaluation, and civic literacy in the digital age.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> The lesson's central question—"how can we distinguish AI-generated from human-created content?"—reflects enduring issues of authenticity, authorship, and credibility.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.4.9-12</div>
+                        <div class="standard-description">Explain how supporting questions contribute to an inquiry and how, through engaging source work, new compelling and supporting questions emerge.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> The supporting question "what is this song actually about?" serves as the primary detection technique; through engaging with lyric pairs, students develop new questions about meaning and authentic voice.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students gather information from seven lyric pairs, using structural analysis (specificity, narrative, vocabulary patterns) to guide evaluation and determine authenticity.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information directly and substantively from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students identify evidence across multiple lyric pairs, detecting consistent patterns (hollow vocabulary, lack of specificity) that strengthen claims about AI-generated content.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Field journal prompts require students to construct arguments about detection techniques with evidence from specific lyric pairs, acknowledging when detection was more difficult.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.2 Alignment:</strong> Students assess individual action options (developing detection skills, being critical consumers) as responses to AI content proliferation.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
